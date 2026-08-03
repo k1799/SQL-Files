@@ -170,12 +170,12 @@ truncate table employee
 
 select e.emp_id,d.dept_name,e.emp_name,e.salary,d.dept_id  from department d left join employee e on e.dept_id=d.dept_id
 
-CREATE TABLE department (
+CREATE TABLE departme (
     dept_id INT PRIMARY KEY,
     dept_name VARCHAR(50)
 );
  
-INSERT INTO department (dept_id, dept_name)
+INSERT INTO departme (dept_id, dept_name)
 VALUES
 (101, 'HR'),
 (102, 'IT'),
@@ -183,16 +183,16 @@ VALUES
 (104, 'Marketing');
  
  
-select * from department
+select * from departme
  
-CREATE TABLE employee (
+CREATE TABLE employes (
     emp_id INT PRIMARY KEY,
     emp_name VARCHAR(50),
     salary DECIMAL(10,2),
     dept_id INT,
     CONSTRAINT fk_department
         FOREIGN KEY (dept_id)
-        REFERENCES department(dept_id)
+        REFERENCES departme(dept_id)
 );
  
  
@@ -210,7 +210,7 @@ insert into employee values (7,'verra',70000,105)
  
 insert into department values(106,'operation')
  
-select * from employee
+select * from employes
  
  
 select e.emp_id,d.dept_name,e.emp_name,e.salary,d.dept_id  from department d inner join employee e on e.dept_id=d.dept_id
@@ -339,4 +339,693 @@ SELECT e.emp_name,d.dept_name, e.salary FROM employees e, departments d WHERE e.
 
 SELECT ord_id,cus_id,amount from orders where amount > (SELECT avg(amount) from orders)
 
-/*ithu varaiku date 20..26*/
+/*ithu varaiku home work date 20-7-26*/
+
+/* ithu la irrunthu operators and clauses class la nadathunathu */
+
+CREATE TABLE student (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(50),
+    class INT,
+    marks INT,
+    city VARCHAR(50),
+    phone VARCHAR(15)
+);
+ 
+INSERT INTO student (name, class, marks, city, phone)
+VALUES
+('Arun', 10, 85, 'Madurai', '9876543210'),
+('Kavi', 10, 70, 'Chennai', NULL),
+('Raja', 11, 90, 'Trichy', '9123456780'),
+('Anu', 10, 65, 'Madurai', NULL),
+('Priya', 9, 95, 'Salem', '9876501234'),
+('Vijay', 11, 55, 'Coimbatore', NULL),
+('Divya', 10, 88, 'Chennai', '9988776655'),
+('Surya', 12, 76, 'Madurai', '9871234567');
+ 
+select * from student
+ 
+select  name , marks + 10 as new_mark from student
+select name , marks - 30 as new_mark from student
+select name , marks * 2 from student
+select name , marks / 2 from student
+select name , marks % 2 from student
+ 
+select * from student where city = 'Madurai'
+select * from student where city != 'Madurai'
+select * from student where marks > 80
+select * from student where marks < 80
+select * from student where marks >= 70
+select * from student where marks <= 90
+ 
+ 
+select * from student where class = 10 and marks >= 80
+select * from student where city = 'Madurai' or city = 'Chennai'
+select * from student where not class = 10
+ 
+ 
+select * from student where city in('Madurai')
+select * from student where marks between 60 and 90
+ 
+select * from student where name like 'A%'
+select * from student where name like '%n'
+select * from student where name like '%i%'
+select * from student where name like '_r%'
+select * from student where phone is null
+select * from student where phone is not null
+ 
+select 'Hello ' || name as welcome from student
+select marks :: text from student
+ 
+ 
+select * from student
+select * from student where class = 10
+ 
+ 
+select city, count (*) from student group by city
+select city, count (*) from student group by city having count(*) >1
+select * from student order by marks desc
+select distinct city from student
+select * from student limit 3
+select * from student offset 3
+
+/*ithu varaiku operators and clauses nadathu nathu*/
+
+/*ithu la irrunthu sub query pratice */
+
+create table emplyoe(
+emp_id int primary key,
+emp_name varchar(50),
+department varchar(50),
+salary decimal(10,2)
+)
+
+insert into emplyoe values
+(1,'kannan','IT',30000),
+(2,'Arun','HR',25000), 
+(3,'Vijay','IT',40000), 
+(4,'Rahul','Sales',20000), 
+(5,'Siva','HR',35000)
+
+select * from emplyoe
+
+CREATE TABLE employe_details
+( emp_id INT, 
+emp_name VARCHAR(50), 
+salary DECIMAL(10,2) 
+)
+
+select * from employe_details
+
+insert into employe_details(emp_id,emp_name,salary) select emp_id,emp_name,salary from emplyoe where department = ( select department from emplyoe where emp_name = 'kannan')
+
+update emplyoe set salary =salary + 5000 where salary = (select max(salary) from emplyoe)
+
+delete from emplyoe where salary = (select min (salary) from emplyoe)
+
+CREATE TABLE departmen
+(
+    dept_id INT PRIMARY KEY,
+    dept_name VARCHAR(50)
+)
+
+INSERT INTO departmen VALUES
+(101,'IT'),
+(102,'HR'),
+(103,'Sales')
+
+CREATE TABLE employ
+(
+    emp_id INT PRIMARY KEY,
+    emp_name VARCHAR(50),
+    dept_id INT,
+    salary DECIMAL(10,2)
+)
+
+INSERT INTO employ VALUES
+(1,'Kannan',101,30000),
+(2,'Arun',102,25000),
+(3,'Vijay',101,40000),
+(4,'Rahul',103,20000)
+
+select * from departmen
+
+select * from employ
+
+update employ set salary = salary + 2000 where dept_id = (select dept_id from departmen where dept_name = 'IT')
+
+delete from employ where dept_id = (select dept_id from departmen where dept_name = 'HR')
+
+/*ithu varaiku sub query pratice */
+
+ 
+/*  ithu la irrunthu function and replace vachu eppadi pannalam nu */
+
+CREATE or REPLACE FUNCTION addition(a int , b int)
+RETURNS int
+LANGUAGE plpgsql
+as $$
+begin
+return a+b;
+end;
+$$;
+
+select addition(10,10)
+
+create or replace FUNCTION display()
+returns VARCHAR
+as $$
+declare
+nam varchar;
+begin
+select max(salary)  into nam from employ;
+return nam;
+end;
+$$
+language plpgsql;
+
+select display()
+
+create table stud(
+id int,
+name varchar,
+age int
+)
+
+create or replace PROCEDURE inserted(stu_id int,stu_name varchar,stu_age int)
+language plpgsql
+as $$
+begin
+insert into stud values(stu_id,stu_name,stu_age);
+end;
+$$;
+
+call inserted(1,'kannan',27)
+
+select * from stud
+
+create or replace procedure updated(id int,name varchar)
+language plpgsql
+as $$
+begin
+update stud set name = name where id = id;
+raise notice 'updated.....%',name;
+end;
+$$;
+
+call updated('vijay'),1
+
+/*ithu la irrunthu condition code*/
+create or replace PROCEDURE theader(age int)
+LANGUAGE plpgsql
+as $$
+begin
+if age>18 then raise notice 'entered cinema  ';
+else  raise notice 'not entered';
+end if;
+end;
+$$;
+
+
+call theader(19)
+
+
+create or replace PROCEDURE grade(mark int)
+LANGUAGE plpgsql
+as $$
+DECLARE
+engrage varchar := 'improve your study';
+begin
+if mark>90 then raise notice 'A grade Mark = % %',mark,engrage;
+elsif mark>50 and mark<89 then raise notice 'B grade Mark = % %',mark,engrage;
+else raise notice 'C grade Fail mark = % %',mark,engrage;
+end if;
+end;
+$$;
+
+call grade(45)
+/*ithu varaiku nana poda codition query*/
+
+/*General case coding*/
+select * from employ
+
+select emp_name,salary,
+case
+
+when salary>10000 and salary<25000 then 'low salary'
+when salary>50 then 'good salary' end status 
+from employ order by salary
+
+/*Simple case coding*/
+create or replace procedure 
+
+
+/*while loop concept*/
+do $$
+DECLARE
+num int :=0;
+name varchar:='kannan';
+begin
+while num<10 loop
+raise notice 'there is loop % %',num,name;
+num=num+1;
+end loop;
+end;
+$$;
+
+/*for loop concept*/
+
+do $$
+begin
+for a in 10..20 loop
+raise notice 'the value loop %',a;
+end loop;
+end;
+$$;
+
+do $$
+DECLARE
+name record;
+begin
+for name in select emp_name from employ where emp_name like'%a%' loop 
+raise notice 'employee name %',name.emp_name;
+end loop;
+end $$;
+/*ithu varaiku nana poda general case,simple case while loop for loop query*/
+
+
+
+/*ithu la irrunthu sir poda example condition,general case,simple case,while loop,for loop*/
+create or replace procedure project(name varchar)
+language plpgsql
+as $$
+begin
+if name='kanna'or name='verra'
+then
+raise notice 'completed project %',name;
+else
+raise notice 'not completed project %',name;
+end if;
+end;
+$$;
+ 
+call project('verra')
+ 
+ 
+create or replace procedure grade(mark int)
+language plpgsql
+as $$
+declare
+name varchar :='study well';
+begin
+if mark>90 then raise notice 'a grade %',name;
+elsif mark>50 and mark <89 then raise notice 'b grade %',name;
+else raise notice 'failllll %',name;
+end if;
+end;
+$$;
+ 
+ 
+call grade(92)
+ 
+ 
+ 
+select * from employee
+ 
+ 
+ 
+select emp_name,salary,
+case
+ 
+when salary > 10000 and salary < 20000 then 'good salary'
+when salary> 20000 and salary <= 40000  then 'high salary'
+when salary > 44000 then 'very high salary ' end status
+from employee  order by salary
+ 
+ 
+select * from j55
+ 
+ 
+select name,bloodgroup,
+case bloodgroup
+ 
+when 'o+' then 'rare bllod'
+when 'a+' then 'easy bllood'
+when 'a1-' then 'high bliood'
+ 
+end bllodstatus from j55
+
+create or replace procedure vote(age int)
+language plpgsql
+as $$
+begin
+if age>18
+then
+raise notice 'entereddd';
+else
+raise notice 'not entered';
+end if;
+end;
+$$;
+ 
+ 
+ 
+create or replace procedure marks(mark int)
+language plpgsql
+as $$
+begin
+if mark>90 then raise notice 'o grade';
+elsif mark>70 and mark<89 then raise notice 'a grade';
+else raise notice 'b grade';
+end if;
+end;
+$$;
+ 
+ 
+ 
+ 
+ 
+select ename,salary, case
+WHEN salary>=0 and salary <11000 then 'low salary'
+when salary > 11000 and salary <21000 then 'middle salary'
+ELSE 'good salary 'end salarydetails
+from employees
+ 
+ 
+ 
+ 
+ 
+ 
+CREATE OR REPLACE PROCEDURE day_name(
+    p_day INT
+)
+LANGUAGE plpgsql
+AS
+$$
+BEGIN
+    CASE  p_day
+        WHEN 1 THEN
+            RAISE NOTICE 'Monday';
+        WHEN 2 THEN
+            RAISE NOTICE 'Tuesday';
+        WHEN 3 THEN
+            RAISE NOTICE 'Wednesday';
+        ELSE
+            RAISE NOTICE 'Invalid Day';
+    END CASE;
+END;
+$$;
+
+do $$
+
+declare
+
+num int:=0;
+
+name varchar:='kannan';
+
+begin
+
+while num<10 loop
+
+raise notice 'the num is % %',num,name;
+
+num :=num+1;
+
+end loop;
+
+end $$;
+
+ 
+
+ 
+
+do $$
+
+begin
+
+for a in 20..40 loop
+
+raise notice 'the value loop %',a;
+
+end loop;
+
+end $$;
+
+ 
+
+ 
+
+ 
+
+do $$
+
+begin
+
+for a in reverse 50..40 loop
+
+raise notice 'the value loop %',a;
+
+end loop;
+
+end $$;
+
+ 
+
+ 
+
+ 
+
+select * from employee
+
+ 
+
+ 
+
+do $$
+
+declare
+
+name record;
+
+begin
+
+for name in select emp_name from employee  where emp_name like '%a%' or emp_name like '%A%' loop
+
+raise notice 'employee name %',name.emp_name;
+
+end loop;
+
+end $$;
+
+do $$
+declare
+f employees;
+begin
+for f in select eid,ename from employees where eid >=4
+loop
+raise notice '% ,%',f.eid,f.ename;
+end loop;
+end;
+$$;
+ 
+ 
+ 
+ 
+do $$
+begin
+for i in reverse  30..25 loop
+raise notice 'countsss %',i;
+end loop;
+end;
+$$;
+ 
+ 
+ 
+ 
+ 
+do $$
+begin
+for i in   10..25 loop
+raise notice 'countsss %',i;
+end loop;
+end;
+$$;
+
+/*ithu la varaiku sir poda example condition,general case,simple case,while loop,for loop*/
+
+
+
+/*ithu home work 1.attendance tracking 3-8-2026*/
+
+create table attendance(
+attendance_id serial primary key,
+emp_id int,
+attendance_date date,
+status text
+)
+
+insert into attendance(emp_id,attendance_date,status)
+values
+(101,'2020-08-01','present'),
+(101,'2026-08-02','Absent'),
+(101,'2026-08-03','Absent'),
+(102,'2026-08-01','Late'),
+(102,'2026-08-02','Absent'),
+(103,'2026-08-01','Present'),
+(103,'2026-08-02','Present')
+
+select * from attendance
+
+create or replace procedure count_absent_days()
+language plpgsql
+as $$
+declare
+rec record;
+begin
+for rec in
+select emp_id,
+count (*) as absent_days
+from attendance
+where status = 'Absent'
+group by emp_id loop
+raise notice 'Employee Id: %,Absent Days: %',
+rec.emp_id,
+rec.absent_days;
+end loop;
+end;
+$$;
+
+call count_absent_days()
+
+create or replace function update_late_to_present()
+returns void
+language plpgsql
+as $$
+begin
+update attendance
+set status='present'
+where status='late';
+end;
+$$;
+
+select update_late_to_present()
+
+select emp_id,
+count (*) filter (where status='Absent') as absent_days,
+
+case
+when count (*) filter (where status='Absent') <=2
+then 'good'
+
+when count (*) filter (where status='Absent') between 3 and 5
+then 'average'
+
+else 'poor'
+
+end as attendance_summary
+
+from attendance
+group by emp_id
+
+/*2.Library Book Management home work 3-8-2026*/
+
+create table book(
+book_id serial primary key,
+title text,
+author text,
+copies int
+)
+
+INSERT INTO book(title,author,copies)
+VALUES
+('Java','James',6),
+('Python','Guido',2),
+('C Programming','Dennis',0),
+('SQL','Oracle',5)
+
+alter table book add column status text
+
+create or replace function issue_book(p_book_id int)
+returns void
+LANGUAGE plpgsql
+as $$
+begin
+
+if (select copies from book where book_id=p_book_id)>0 then
+update book
+set copies=copies-1
+where book_id=p_book_id;
+
+else 
+raise notice 'book out of stock';
+end if;
+end;
+$$;
+
+select issue_book(1)
+
+create or replace procedure update_book_status()
+language plpgsql
+as $$
+declare 
+rec record;
+begin
+for rec in select * from book loop
+
+if rec.copies=0 then
+update book
+set status='out of stock'
+where book_id=rec.book_id;
+
+end if;
+end loop;
+end;
+$$;
+
+CALL update_book_status();
+
+select book_id,
+title,
+copies,
+case
+when copies>5 then 'available'
+when copies between 1 and 5 then 'limited'
+else 'out of stock'
+end as availability
+from book
+order by book_id
+
+CREATE OR REPLACE FUNCTION check_book(bookid INT)
+RETURNS TEXT
+LANGUAGE plpgsql
+AS $$
+DECLARE
+bookcopies INT;
+
+BEGIN
+
+SELECT copies
+INTO bookcopies
+FROM book
+WHERE book_id=bookid;
+
+IF bookcopies>0 THEN
+
+RETURN 'Available';
+
+ELSE
+
+RETURN 'Not Available';
+
+END IF;
+
+END;
+$$;
+
+SELECT check_book(1);
+
+SELECT check_book(3);
+
+select * from book
+
