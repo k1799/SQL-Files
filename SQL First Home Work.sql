@@ -524,16 +524,19 @@ call inserted(1,'kannan',27)
 
 select * from stud
 
-create or replace procedure updated(id int,name varchar)
-language plpgsql
-as $$
-begin
-update stud set name = name where id = id;
-raise notice 'updated.....%',name;
-end;
+CREATE OR REPLACE PROCEDURE updated(s_id INT, s_name VARCHAR)
+LANGUAGE plpgsql
+AS
+$$
+BEGIN
+UPDATE stud SET name = s_name WHERE id = s_id;
+RAISE NOTICE 'Updated Successfully: %', s_name;
+END;
 $$;
 
-call updated('vijay'),1
+DROP PROCEDURE updated(INT, VARCHAR);
+
+call updated(1,'vijay')
 
 /*ithu la irrunthu condition code*/
 create or replace PROCEDURE theader(age int)
@@ -1028,4 +1031,233 @@ SELECT check_book(1);
 SELECT check_book(3);
 
 select * from book
+
+
+create table doctor(docid int primary key,docname varchar,docnumber bigint)
+
+create table doctattendance(did int primary key,dname varchar,attentance time)
+
+create or replace function inserded()
+returns trigger
+language plpgsql
+as $$
+begin
+insert into doctattendance(did,dname,attentance) values(new.docid,new.docname,current_time);
+return new;
+end;
+$$;
+
+create trigger insert after insert on doctor for each row execute function inserded()
+
+
+insert into doctor values(3,'kannan',9361514413)
+
+
+select * from doctattendance
+
+
+/*ithu la irrunthu ithu varaiku sir trigger concept use pani poda quert*/
+create table doctor(docid int primary key,docname varchar not null,phonenumber bigint not null unique,age int not null )
+ 
+ 
+ 
+create table docattendance (docid int ,dname varchar,attendance time)
+ 
+create or replace function inserted()
+returns trigger
+language plpgsql
+as $$
+begin
+insert into docattendance(docid,dname,attendance)values(new.docid,new.docname,current_time);
+return new;
+end;
+$$;
+ 
+ 
+create trigger insert after insert on doctor for each row execute function inserted()
+ 
+ 
+insert into doctor values (1,'veera',86868668,21)
+ 
+ 
+select * from docattendance
+
+
+K Sankari
+10:38 AM
+create or replace function viewed()
+
+returns trigger
+
+language plpgsql
+
+as $$
+
+declare
+
+f record;
+
+begin
+
+for f in select * from doctor loop
+
+raise notice 'the given % : name %',f.docid,f.docname;
+
+end loop;
+
+return f;
+
+end;
+
+$$;
+
+create trigger selectedd after insert on doctor for each row execute function viewed()
+
+/*ithu varaiku sir trigger concept use pani poda quert*/
+
+/*itu la irrunthu trigger home work*/
+
+create table employess(
+emp_id int primary key,
+emp_name varchar,
+salary decimal(10,2)
+)
+
+
+create or replace function check_insert_salary()
+returns TRIGGER 
+language plpgsql
+as $$
+begin
+if new.salary < 10000 then new.salary := 10000;
+end if;
+return new;
+end;
+$$;
+
+create trigger trg_before_insert_employee
+before insert
+on employess
+for each row
+execute function check_insert_salary();
+
+create or replace function check_update_salary()
+returns trigger
+language plpgsql
+as $$
+begin
+if new.salary < 10000 then
+raise EXCEPTION 'salary cannot be less than 10000';
+end if;
+return new;
+end;
+$$;
+
+create trigger trg_before_update_employee
+before update
+on employess
+for each row execute function check_update_salary();
+
+create or replace procedure employeemenu(
+p_choice int,
+p_id int,
+p_name varchar,
+p_salary numeric
+)
+language plpgsql
+as $$
+
+begin
+if p_choice = 1 then
+
+insert into employess
+values(p_id,p_name,p_salary);
+
+elsif p_choice = 2 then
+
+update employess
+set salary = p_salary
+where emp_id = p_id;
+
+elsif p_choice =3 then
+
+delete from employess
+where emp_id = p_id;
+
+elseif p_choice = 4 then
+
+raise notice 'Use: select * from employess';
+
+else 
+
+raise notice 'Exit program';
+
+end if;
+
+end;
+
+$$;
+
+
+call employeeMenu(1,1,'kannan',5000)
+
+SELECT * FROM employess;
+
+CALL EmployeeMenu(1,2,'Arun',25000)
+
+CALL EmployeeMenu(2,2,NULL,5000)
+
+CALL EmployeeMenu(2,2,NULL,35000)
+
+CALL EmployeeMenu(3,1,NULL,NULL)
+
+ithu suma testing
+SELECT tgname
+FROM pg_trigger
+WHERE tgrelid = 'employess'::regclass;
+
+UPDATE employess
+SET salary = 5000
+WHERE emp_id = 1;
+
+DROP TRIGGER IF EXISTS trg_before_update_employee
+ON employess;
+
+CREATE TRIGGER trg_before_update_employee
+BEFORE UPDATE
+ON employess
+FOR EACH ROW
+EXECUTE FUNCTION check_update_salary();
+
+SELECT * FROM employess;
+
+UPDATE employess
+SET salary = 5000
+WHERE emp_id = 2;
+
+CALL employeemenu(1,4,'Ravi',5000);
+
+CALL employeemenu(2,3,NULL,5000);
+
+CALL employeemenu(2,3,NULL,20000);
+
+CALL employeemenu(3,3,NULL,NULL);
+
+/*ithu varaiku trigger home work*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
