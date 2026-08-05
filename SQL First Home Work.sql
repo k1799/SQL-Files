@@ -1246,18 +1246,283 @@ CALL employeemenu(3,3,NULL,NULL);
 /*ithu varaiku trigger home work*/
 
 
+/*ithu la irrunthu index concept pratice*/
+
+CREATE TABLE employeess (
+    emp_id INT PRIMARY KEY,
+    emp_name VARCHAR(50),
+    department VARCHAR(30),
+    salary NUMERIC(10,2),
+    city VARCHAR(30)
+);
 
 
+INSERT INTO employeess VALUES
+(1,'Employee1','HR',25000,'Chennai'),
+(2,'Employee2','IT',26000,'Madurai'),
+(3,'Employee3','Sales',27000,'Coimbatore'),
+(4,'Employee4','Finance',28000,'Trichy'),
+(5,'Employee5','HR',29000,'Salem'),
+(6,'Employee6','IT',30000,'Chennai'),
+(7,'Employee7','Sales',31000,'Madurai'),
+(8,'Employee8','Finance',32000,'Coimbatore'),
+(9,'Employee9','HR',33000,'Trichy'),
+(10,'Employee10','IT',34000,'Salem'),
+(11,'Employee11','Sales',35000,'Chennai'),
+(12,'Employee12','Finance',36000,'Madurai'),
+(13,'Employee13','HR',37000,'Coimbatore'),
+(14,'Employee14','IT',38000,'Trichy'),
+(15,'Employee15','Sales',39000,'Salem'),
+(16,'Employee16','Finance',40000,'Chennai'),
+(17,'Employee17','HR',41000,'Madurai'),
+(18,'Employee18','IT',42000,'Coimbatore'),
+(19,'Employee19','Sales',43000,'Trichy'),
+(20,'Employee20','Finance',44000,'Salem'),
+(21,'Employee21','HR',45000,'Chennai'),
+(22,'Employee22','IT',46000,'Madurai'),
+(23,'Employee23','Sales',47000,'Coimbatore'),
+(24,'Employee24','Finance',48000,'Trichy'),
+(25,'Employee25','HR',49000,'Salem'),
+(26,'Employee26','IT',50000,'Chennai'),
+(27,'Employee27','Sales',51000,'Madurai'),
+(28,'Employee28','Finance',52000,'Coimbatore'),
+(29,'Employee29','HR',53000,'Trichy'),
+(30,'Employee30','IT',54000,'Salem'),
+(31,'Employee31','Sales',55000,'Chennai'),
+(32,'Employee32','Finance',56000,'Madurai'),
+(33,'Employee33','HR',57000,'Coimbatore'),
+(34,'Employee34','IT',58000,'Trichy'),
+(35,'Employee35','Sales',59000,'Salem'),
+(36,'Employee36','Finance',60000,'Chennai'),
+(37,'Employee37','HR',61000,'Madurai'),
+(38,'Employee38','IT',62000,'Coimbatore'),
+(39,'Employee39','Sales',63000,'Trichy'),
+(40,'Employee40','Finance',64000,'Salem'),
+(41,'Employee41','HR',65000,'Chennai'),
+(42,'Employee42','IT',66000,'Madurai'),
+(43,'Employee43','Sales',67000,'Coimbatore'),
+(44,'Employee44','Finance',68000,'Trichy'),
+(45,'Employee45','HR',69000,'Salem'),
+(46,'Employee46','IT',70000,'Chennai'),
+(47,'Employee47','Sales',71000,'Madurai'),
+(48,'Employee48','Finance',72000,'Coimbatore'),
+(49,'Employee49','HR',73000,'Trichy'),
+(50,'Employee50','IT',74000,'Salem'),
+(51,'Employee51','Sales',75000,'Chennai'),
+(52,'Employee52','Finance',76000,'Madurai'),
+(53,'Employee53','HR',77000,'Coimbatore'),
+(54,'Employee54','IT',78000,'Trichy'),
+(55,'Employee55','Sales',79000,'Salem'),
+(56,'Employee56','Finance',80000,'Chennai'),
+(57,'Employee57','HR',81000,'Madurai'),
+(58,'Employee58','IT',82000,'Coimbatore'),
+(59,'Employee59','Sales',83000,'Trichy'),
+(60,'Employee60','Finance',84000,'Salem'),
+(61,'Employee61','HR',85000,'Chennai'),
+(62,'Employee62','IT',86000,'Madurai'),
+(63,'Employee63','Sales',87000,'Coimbatore'),
+(64,'Employee64','Finance',88000,'Trichy'),
+(65,'Employee65','HR',89000,'Salem'),
+(66,'Employee66','IT',90000,'Chennai'),
+(67,'Employee67','Sales',91000,'Madurai'),
+(68,'Employee68','Finance',92000,'Coimbatore'),
+(69,'Employee69','HR',93000,'Trichy'),
+(70,'Employee70','IT',94000,'Salem'),
+(71,'Employee71','Sales',95000,'Chennai'),
+(72,'Employee72','Finance',96000,'Madurai'),
+(73,'Employee73','HR',97000,'Coimbatore'),
+(74,'Employee74','IT',98000,'Trichy'),
+(75,'Employee75','Sales',99000,'Salem'),
+(76,'Employee76','Finance',100000,'Chennai'),
+(77,'Employee77','HR',101000,'Madurai'),
+(78,'Employee78','IT',102000,'Coimbatore'),
+(79,'Employee79','Sales',103000,'Trichy'),
+(80,'Employee80','Finance',104000,'Salem'),
+(81,'Employee81','HR',105000,'Chennai'),
+(82,'Employee82','IT',106000,'Madurai'),
+(83,'Employee83','Sales',107000,'Coimbatore'),
+(84,'Employee84','Finance',108000,'Trichy'),
+(85,'Employee85','HR',109000,'Salem'),
+(86,'Employee86','IT',110000,'Chennai'),
+(87,'Employee87','Sales',111000,'Madurai'),
+(88,'Employee88','Finance',112000,'Coimbatore'),
+(89,'Employee89','HR',113000,'Trichy'),
+(90,'Employee90','IT',114000,'Salem'),
+(91,'Employee91','Sales',115000,'Chennai'),
+(92,'Employee92','Finance',116000,'Madurai'),
+(93,'Employee93','HR',117000,'Coimbatore'),
+(94,'Employee94','IT',118000,'Trichy'),
+(95,'Employee95','Sales',119000,'Salem'),
+(96,'Employee96','Finance',120000,'Chennai'),
+(97,'Employee97','HR',121000,'Madurai'),
+(98,'Employee98','IT',122000,'Coimbatore'),
+(99,'Employee99','Sales',123000,'Trichy'),
+(100,'Employee100','Finance',124000,'Salem');
+
+explain analyse
+select * from employeess where emp_id = 98
+
+create index searchin
+on employeess(emp_id);
+explain analyse
+select * from employeess where emp_id = 98
+
+/*ithu varaiku index*/
+
+/*ithu la irrunthu view concept pratice*/
+
+create or replace view employe_view as
+select emp_id,emp_name,department,salary from employeess
+
+select * from employe_view
+
+SELECT * FROM employe_view
+WHERE salary > 50000;
+
+/*inner join using view concept*/
+CREATE TABLE sales (
+    sale_id INT PRIMARY KEY,
+    emp_id INT,
+    total_sales NUMERIC,
+    FOREIGN KEY (emp_id)
+        REFERENCES employeess(emp_id)
+);
+
+INSERT INTO sales VALUES
+(1, 1, 10000),
+(2, 2, 15000),
+(3, 3, 20000),
+(4, 4, 12000),
+(5, 5, 18000),
+(6, 6, 25000),
+(7, 7, 17000),
+(8, 8, 22000),
+(9, 9, 30000)
+
+create or replace view onlysal as
+select e.emp_name,e.emp_id,e.department,s.total_sales select from employeess e
+inner join sales s on e.emp_id = s.emp_id
+
+select * from onlysal
+
+/*ithu varaiku view*/
+
+/*ithu la irrunth DCL concept pratice*/
+
+select current_user
+
+create user kannan
+
+create table dclpro(pid int primary key,pname varchar)
+
+grant insert,select,update on dclpro to kannan
+
+select * from dclpro
+
+insert into dclpro values(2,'kannan')
+
+update dclpro set pname = 'kannan'
+
+revoke update on dclpro from kannan
+
+/*ithu varaiku DCL*/
+
+/*ithu la irrunth TCL concept pratice*/
+
+create table accounts(acc_no int primary key,acc_name varchar,balance numeric)
+
+select * from accounts
+
+insert into accounts values
+(101,'vijay',50000),
+(102,'kannan',50000)
+
+begin;
+
+update accounts
+set balance=balance-10000
+where acc_no=101;
+commit
+savepoint depit
+
+rollback to SAVEPOINT depit
+
+/*ithu varaiku TCL*/
+
+/*ithu la irrunthu index,view,TCL and DCL concept home work*/
+
+/*Question:1 Create a table bank_account. Insert some records. 
+Update balance but rollback the transaction.*/  
+
+create table bank_account(
+acc_no int primary key,
+cus_name varchar(50),
+balance numeric(10,2)
+)
+
+insert into bank_account values
+(1,'kannan',10000),
+(2,'kumar',15000),
+(3,'priya',20000)
+
+begin;
+
+update bank_account
+set balance = 12000
+where acc_no = 1;
+
+select * from bank_account
+
+rollback
 
 
+/*Question:2 Create a view to show only employee names and 
+give SELECT permission on that view to user guest.*/
 
+create table employs(
+emp_id int primary key,
+emp_name varchar(50),
+salary numeric(10,2)
+)
 
+insert into employs values
+(1,'kannan',10000),
+(2,'sai',15000),
+(3,'vijay',20000)
 
+/*Question:3 Create a menu-driven program using SQL to perform the following operations on a VIEW:
+Create a View Display Data from the View Update Data using the View Drop the View Exit 
+ana intha third question ku mela irukura table and values use panikuram*/
 
+create or replace view employe_name as
+select emp_name
+from employs
 
+grant select on employe_name to kannan
 
+select * from employe_name
 
+create or replace view emp_view as
+select emp_id,emp_name
+from employs
 
+SELECT * FROM emp_view
 
+update emp_view
+set emp_name='arun'
+where emp_id=1
 
+drop view emp_view
 
+/*Question:4 Create a database for Transport Company. Tables: 
+vehicle_details Columns: vehicle_id, vehicle_name, vehicle_number, capacity delivery_details 
+Columns: delivery_id, product_name, shop_name, delivery_area, status Tasks: 
+Create a view to show only completed deliveries. 
+Create an index on delivery_area. Insert 3 delivery records and use COMMIT. 
+Delete one delivery record and use ROLLBACK.
+Create one user and give only SELECT permission on delivery_details.*/
+
+/*intha question ku transport_company database la  answer irukum*/
+create database transport_company
+
+/*ithu varaiku index,view,TCL and DCl*/
