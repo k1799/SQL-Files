@@ -1526,3 +1526,196 @@ Create one user and give only SELECT permission on delivery_details.*/
 create database transport_company
 
 /*ithu varaiku index,view,TCL and DCl*/
+
+
+
+/*Program questions Online Shopping System Features: 
+Purchase Product  Reduce Stock Commit/Rollback 
+Product View Grant Customer Read Permission*/
+
+create table products(
+product_id int primary key,
+product_name varchar(50),
+stock int,
+price numeric(10,2)
+)
+
+INSERT INTO products VALUES
+(1,'Laptop',10,50000),
+(2,'Mouse',20,500),
+(3,'Keyboard',15,1000)
+
+select * from products
+
+begin;
+
+update products
+set stock = stock-2
+where product_id = 1;
+
+commit;
+
+begin; 
+
+update products
+set stock = stock-2
+where product_id=1;
+
+rollback;
+
+grant select on products to kannan
+
+
+select * from products
+
+revoke select on products from kannan
+
+/*ithu varaiku antha products question kana answer*/
+
+/*pratice for all concept*/
+CREATE TABLE productss(
+    product_id INT PRIMARY KEY,
+    product_name VARCHAR(50),
+    category VARCHAR(30),
+    stock INT,
+    price NUMERIC(10,2)
+);
+
+CREATE TABLE customerss(
+    customer_id INT PRIMARY KEY,
+    customer_name VARCHAR(50),
+    city VARCHAR(30)
+);
+
+CREATE TABLE orderss(
+    order_id INT PRIMARY KEY,
+    customer_id INT,
+    product_id INT,
+    quantity INT,
+	CONSTRAINT fk_customers
+    FOREIGN KEY(customer_id) 
+	REFERENCES customerss(customer_id),
+	CONSTRAINT fk_products
+    FOREIGN KEY(product_id) 
+	REFERENCES productss(product_id)
+);
+
+INSERT INTO productss VALUES
+(1,'Laptop','Electronics',10,50000),
+(2,'Mouse','Electronics',20,500),
+(3,'Keyboard','Electronics',15,1000);
+
+INSERT INTO customerss VALUES
+(101,'Kannan','Madurai'),
+(102,'Ravi','Chennai');
+
+INSERT INTO orderss VALUES
+(1,101,1,2),
+(2,102,2,3);
+
+/*TCL start from*/
+BEGIN;
+
+UPDATE productss
+SET stock = stock - 2
+WHERE product_id=1;
+
+COMMIT;
+
+BEGIN;
+
+UPDATE productss
+SET stock = stock - 2
+WHERE product_id=1;
+
+ROLLBACK;
+
+/*TCL end*/
+
+/*Join start from*/
+
+SELECT
+o.order_id,
+c.customer_name,
+p.product_name,
+o.quantity
+FROM orders o
+JOIN customerss c
+ON o.customer_id=c.customer_id
+JOIN productss p
+ON o.product_id=p.product_id;
+
+/*join end*/
+
+/*subquery start from*/
+
+SELECT *
+FROM productss
+WHERE price=
+(
+SELECT MAX(price)
+FROM productss
+);
+
+SELECT *
+FROM productss
+WHERE stock=
+(
+SELECT MIN(stock)
+FROM productss
+);
+
+SELECT *
+FROM productss
+WHERE price>
+(
+SELECT AVG(price)
+FROM productss
+);
+
+/*subquery end*/
+
+/*view start from*/
+
+CREATE VIEW product_view AS
+SELECT product_name,price,stock
+FROM productss;
+
+SELECT * FROM product_view;
+
+/*view end*/
+
+/*DCL start from*/
+
+GRANT SELECT
+ON product_view
+TO customer1;
+
+REVOKE SELECT
+ON product_view
+FROM customer1;
+
+/*DCL end*/
+
+/*Aggregate Functions start from*/
+
+SELECT COUNT(*) FROM productss;
+SELECT SUM(stock) FROM productss;
+SELECT AVG(price) FROM productss;
+SELECT MAX(price) FROM productss;
+SELECT MIN(price) FROM productss;
+
+/*Aggregate Functions end*/
+
+/*order by start from*/
+SELECT *
+FROM productss
+ORDER BY price DESC;
+/*order by end*/
+
+/*group by start from*/
+SELECT category,
+COUNT(*)
+FROM productss
+GROUP BY category;
+/*group by end*/
